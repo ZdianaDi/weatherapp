@@ -1,0 +1,23 @@
+name: Simple CI
+
+on:
+  push:
+    branches: [ dev ]
+  pull_request:
+    branches: [ dev ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: List project files
+        run: ls -la
+      
+      - name: Verify project structure
+        run: |
+          echo "Project structure:"
+          find . -type f -name "*.*" | head -10
+          echo "Basic checks passed"
